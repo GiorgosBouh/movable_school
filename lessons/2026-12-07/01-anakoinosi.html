@@ -61,27 +61,27 @@ footer { color:var(--muted); font-size:.9rem; padding-block:1rem 2rem; }
 @media (max-width:56rem) { .scene-grid { grid-template-columns:1fr; } }
 @media print { .tools,.scene-tabs,.navigation,footer { display:none; } .panel { border:0; } }
 </style></head>
-<body><header><div class="bar"><strong>MoveAble School</strong><a href="index.html?v=school-barriers-2">Όλες οι ομάδες</a><span>7 Δεκεμβρίου 2026</span></div></header>
-<main><div class="hero"><p class="kicker">Ομάδα 1 · Εμπόδια στο σχολικό περιβάλλον</p><h1>Είσοδος και διάδρομος</h1><p class="lead">Πώς φτάνουμε στην αίθουσα; Δείτε τρία εμπόδια στη διαδρομή και δοκιμάστε μια απλή βελτίωση σε καθένα.</p></div>
+<body><header><div class="bar"><strong>MoveAble School</strong><a href="index.html?v=school-decisions-2">Όλες οι ομάδες</a><span>7 Δεκεμβρίου 2026</span></div></header>
+<main><div class="hero"><p class="kicker">Ομάδα 1 · Εμπόδια στο σχολικό περιβάλλον</p><h1>Είσοδος και διάδρομος</h1><p class="lead">Συγκρίνετε δύο εφαρμόσιμες λύσεις σε τρία περιστατικά της σχολικής καθημερινότητας. Διαλέξτε αφετηρία και εξηγήστε τι χρειάζεται να μάθετε πριν προχωρήσετε.</p></div>
 <ul class="plan" aria-label="Προτεινόμενος ρυθμός ολόκληρου του μαθήματος"><li><strong>5΄</strong> Κοινή εισαγωγή</li><li><strong>20΄</strong> Οι τρεις σκηνές</li><li><strong>15΄</strong> Συζήτηση με άλλη ομάδα</li><li><strong>10΄</strong> Συμπλήρωση προτάσεων</li><li><strong>10΄</strong> Παρουσίαση στην τάξη</li></ul>
-<section class="panel"><h2>Τι κάνετε στην οθόνη</h2><ol class="instructions"><li>Διαβάστε τη μικρή ιστορία και βρείτε το εμπόδιο.</li><li>Πατήστε το κουμπί της αλλαγής. Συγκρίνετε το πριν και το μετά.</li><li>Διαλέξτε ποιον βοηθά και γράψτε μία σύντομη πρόταση.</li></ol><p>Σε κάθε σκηνή χειρίζεται τον υπολογιστή άλλο μέλος της ομάδας. Όλοι συζητούν πριν απαντήσουν.</p></section>
+<section class="panel"><h2>Τι κάνετε στην οθόνη</h2><ol class="instructions"><li>Διαβάστε τα δεδομένα και συγκρίνετε τις δύο λύσεις.</li><li>Επιλέξτε μια λύση ως αφετηρία. Διαβάστε τι προσφέρει και τι αφήνει άλυτο.</li><li>Αιτιολογήστε την επιλογή σας και γράψτε τι χρειάζεται να μάθετε πριν την εφαρμόσετε.</li></ol><p>Σε κάθε σκηνή χειρίζεται τον υπολογιστή άλλο μέλος της ομάδας. Όλοι συζητούν πριν απαντήσουν.</p></section>
 <noscript><p>Για τη δραστηριότητα χρειάζεται ενεργοποιημένη JavaScript.</p></noscript>
 <nav class="scene-tabs" id="scene-tabs" aria-label="Οι τρεις σκηνές"></nav>
 <section class="panel" aria-labelledby="scene-title"><p class="kicker" id="scene-number"></p><h2 id="scene-title" tabindex="-1"></h2><p id="scene-text"></p>
-<div class="scene-grid"><div><div class="scene-view"><p class="kicker" id="view-state">Πριν από την αλλαγή</p><div id="drawing"></div><p class="caption" id="drawing-caption"></p></div><div class="tools"><button type="button" id="improve"></button><button type="button" class="secondary" id="show-before" hidden>Δείτε ξανά το πριν</button></div><p class="note" id="after-description" hidden></p></div>
-<div><fieldset id="problem-options"><legend id="problem-question"></legend></fieldset><p class="feedback" id="problem-feedback" role="status"></p><fieldset id="people"><legend>Ποιον μπορεί να βοηθήσει η αλλαγή;</legend></fieldset><p class="hint">Διαλέξτε έναν ή περισσότερους και πείτε στην ομάδα πώς βοηθά τον καθένα.</p><label for="scene-note">Γράψτε μία πρόταση για τη βελτίωση</label><textarea id="scene-note" rows="2" maxlength="350"></textarea><p class="save" id="save-status" role="status"></p></div></div>
+<div class="scene-grid"><div><div class="scene-view"><p class="kicker" id="view-state">Πριν από την αλλαγή</p><div id="drawing"></div><p class="caption" id="drawing-caption"></p></div></div>
+<div><fieldset id="problem-options"><legend id="problem-question"></legend></fieldset><p class="feedback" id="problem-feedback" role="status"></p><fieldset id="people"><legend>Ποιων τις ανάγκες πρέπει να εξετάσετε;</legend></fieldset><p class="hint">Διαλέξτε όσους επηρεάζονται. Συζητήστε αν η λύση βοηθά όλους με τον ίδιο τρόπο.</p><label for="scene-note">Γιατί επιλέγετε αυτή τη λύση; Τι όριο ή μειονέκτημα έχει;</label><textarea id="scene-note" rows="2" maxlength="350"></textarea><label for="evidence">Τι χρειάζεται να μάθετε και ποιον θα ρωτήσετε;</label><textarea id="evidence" rows="2" maxlength="400"></textarea><p class="save" id="save-status" role="status"></p></div></div>
 <details><summary>Μια ερώτηση για την ομάδα</summary><p id="discussion"></p></details>
 <div class="navigation"><button class="secondary" type="button" id="previous">Προηγούμενη σκηνή</button><button type="button" id="next">Επόμενη σκηνή</button></div></section>
-<section class="panel" id="review" aria-labelledby="review-title" hidden><h2 id="review-title" tabindex="-1">Οι τρεις προτάσεις σας</h2><ol class="review-list" id="review-list"></ol><h3>Συζητήστε με άλλη ομάδα</h3><p>Οι ομάδες 1 και 2 συζητούν μεταξύ τους. Το ίδιο κάνουν οι ομάδες 3 και 4. Διαβάστε μία πρόταση και εξηγήστε ποιον βοηθά. Ρωτήστε την άλλη ομάδα ποιος ακόμη θα μπορούσε να ωφεληθεί.</p><label for="shared-note">Ποιο παράδειγμα της άλλης ομάδας θέλετε να κρατήσετε;</label><textarea id="shared-note" rows="2" maxlength="400"></textarea><div class="tools"><button type="button" id="prepare">Ετοιμάστε το αποτέλεσμα</button></div><p id="review-feedback" class="feedback" role="status"></p>
+<section class="panel" id="review" aria-labelledby="review-title" hidden><h2 id="review-title" tabindex="-1">Οι τρεις προτάσεις σας</h2><ol class="review-list" id="review-list"></ol><h3>Συζητήστε με άλλη ομάδα</h3><p>Οι ομάδες 1 και 2 συζητούν μεταξύ τους. Το ίδιο κάνουν οι ομάδες 3 και 4. Διαβάστε μία πρόταση και εξηγήστε ποιον βοηθά. Ζητήστε από την άλλη ομάδα να βρει μια περίπτωση στην οποία η λύση σας δεν αρκεί. Συζητήστε τι θα αλλάζατε.</p><label for="shared-note">Ποιο παράδειγμα της άλλης ομάδας θέλετε να κρατήσετε;</label><textarea id="shared-note" rows="2" maxlength="400"></textarea><div class="tools"><button type="button" id="prepare">Ετοιμάστε το αποτέλεσμα</button></div><p id="review-feedback" class="feedback" role="status"></p>
 <div id="output" hidden><label for="report">Υλικό για τον αρχικό χάρτη εμποδίων του ομίλου</label><textarea id="report" rows="9" readonly></textarea><div class="tools"><button class="secondary" id="copy" type="button">Αντιγραφή</button><button class="secondary" id="download" type="button">Λήψη αρχείου κειμένου</button></div><p id="output-status" role="status"></p></div></section>
-<section class="panel"><h2>Τι κρατάμε από το μάθημα</h2><p>Ένα σχολείο χρειάζεται να επιτρέπει στους μαθητές να φτάνουν στους χώρους, να χρησιμοποιούν όσα χρειάζονται, να καταλαβαίνουν τις πληροφορίες και να συμμετέχουν μαζί με τους άλλους.</p><p>Στην παρουσίαση πείτε ένα εμπόδιο, μία αλλαγή και δύο ανθρώπους που βοηθά η αλλαγή.</p></section>
+<section class="panel"><h2>Τι κρατάμε από το μάθημα</h2><p>Ένα σχολείο χρειάζεται να επιτρέπει στους μαθητές να φτάνουν στους χώρους, να χρησιμοποιούν όσα χρειάζονται, να καταλαβαίνουν τις πληροφορίες και να συμμετέχουν μαζί με τους άλλους.</p><p>Στην παρουσίαση εξηγήστε ποια λύση επιλέξατε, ποιον βοηθά, τι αφήνει άλυτο και ποια πληροφορία θα χρειαζόσασταν ακόμη.</p></section>
 </main><footer><p>Οι σκηνές είναι υποθετικά παραδείγματα. Τα σχήματα δείχνουν την ιδέα της αλλαγής. Οι απαντήσεις αποθηκεύονται σε αυτή τη συσκευή και μπορούν να κατέβουν ως αρχείο κειμένου.</p><p><a href="https://www.bromley.gov.uk/special-educational-needs/guide-physical-accessibility-schools-parents-carers">Οδηγός σχολικής προσβασιμότητας · Bromley</a> · <a href="https://design.ncsu.edu/research/center-for-universal-design/">Καθολικός Σχεδιασμός · NC State</a></p></footer>
 <script>
 'use strict';
-const lesson = {"file": "01-anakoinosi.html", "title": "Είσοδος και διάδρομος", "intro": "Πώς φτάνουμε στην αίθουσα; Δείτε τρία εμπόδια στη διαδρομή και δοκιμάστε μια απλή βελτίωση σε καθένα.", "scenes": [{"title": "Ο κάδος μπροστά στη ράμπα", "text": "Στην είσοδο υπάρχει πάντα φύλακας. Η πόρτα είναι ανοιχτή. Ένας κάδος όμως βρίσκεται μπροστά στη ράμπα και στενεύει το πέρασμα.", "type": "path", "from": "Αυλή", "to": "Είσοδος κτιρίου", "object": "Κάδος", "problem": "Ποιο είναι το εμπόδιο εδώ;", "answers": ["Η θέση του κάδου μέσα στη διαδρομή.", "Η έλλειψη γραπτής ανακοίνωσης.", "Η θέση των καθισμάτων στην αίθουσα."], "correct": 0, "feedback": "Ο κάδος κλείνει μέρος της διαδρομής. Η ανοιχτή πόρτα και η παρουσία φύλακα δεν εξασφαλίζουν από μόνες τους ελεύθερο πέρασμα.", "action": "Μετακινήστε τον κάδο έξω από το πέρασμα", "after": "Ο κάδος έχει θέση δίπλα στον τοίχο, έξω από τη διαδρομή. Η είσοδος μπορεί να χρησιμοποιείται χωρίς να ζητά κάθε φορά κάποιος να φύγει ο κάδος.", "people": ["Μαθητής που χρησιμοποιεί αμαξίδιο", "Μαθήτρια με πατερίτσες", "Κάποιος που μεταφέρει μια κούτα"], "question": "Τι πρέπει να ισχύει για να μένει η είσοδος χρησιμοποιήσιμη κάθε μέρα;", "noteHint": "Ο κάδος να…", "barrier": "Ο κάδος βρίσκεται μπροστά στη ράμπα."}, {"title": "Τσάντες στον διάδρομο", "text": "Στην αλλαγή της ώρας, μερικοί μαθητές αφήνουν τις τσάντες τους έξω από την αίθουσα. Οι τσάντες πιάνουν χώρο εκεί όπου περνούν τα άλλα τμήματα.", "type": "path", "from": "Διάδρομος", "to": "Αίθουσα", "object": "Τσάντες", "problem": "Τι δυσκολεύει τη μετακίνηση;", "answers": ["Μια πινακίδα που δεν διαβάζεται εύκολα.", "Αντικείμενα που στενεύουν το πέρασμα.", "Οδηγίες που δίνονται μόνο με ήχο."], "correct": 1, "feedback": "Οι τσάντες αφήνουν λιγότερο χώρο και κάποιος μπορεί να σκοντάψει. Το εμπόδιο εμφανίζεται στην καθημερινή χρήση του διαδρόμου.", "action": "Βάλτε τις τσάντες στο ράφι της αίθουσας", "after": "Το ράφι βρίσκεται μέσα στην αίθουσα, κοντά στην πόρτα. Οι τσάντες παραμένουν κοντά στους μαθητές και ο διάδρομος είναι ελεύθερος.", "people": ["Μαθητής με δυσκολία στην όραση", "Μαθήτρια που χρησιμοποιεί αμαξίδιο", "Οι μαθητές που περνούν στο διάλειμμα"], "question": "Πότε πρέπει να δίνεται η οδηγία για τις τσάντες;", "noteHint": "Πριν αρχίσει το μάθημα…", "barrier": "Οι τσάντες στενεύουν το πέρασμα."}, {"title": "Ποια είναι η βιβλιοθήκη;", "text": "Ένας νέος μαθητής ψάχνει τη σχολική βιβλιοθήκη. Πάνω στην πόρτα υπάρχει μόνο μια μικρή ξεθωριασμένη ετικέτα με τον αριθμό «12».", "type": "sign", "beforeSign": "12", "afterSign": "ΒΙΒΛΙΟΘΗΚΗ · Αίθουσα 12", "problem": "Τι λείπει από την πινακίδα;", "answers": ["Περισσότερος χώρος μπροστά στα θρανία.", "Μια δεύτερη προφορική ανακοίνωση.", "Ευδιάκριτη γραφή και το όνομα του χώρου."], "correct": 2, "feedback": "Ο αριθμός δεν εξηγεί τι υπάρχει στην αίθουσα. Η μικρή και ξεθωριασμένη γραφή δυσκολεύει ακόμη περισσότερο όποιον προσπαθεί να διαβάσει την πινακίδα.", "action": "Βάλτε ευδιάκριτη πινακίδα με το όνομα του χώρου", "after": "Η ίδια πόρτα έχει πλέον καθαρή ένδειξη «Βιβλιοθήκη · Αίθουσα 12». Ο μαθητής μπορεί να αναγνωρίσει τον προορισμό του.", "people": ["Μαθητής που έρχεται πρώτη φορά", "Μαθήτρια με μειωμένη όραση", "Γονέας που επισκέπτεται το σχολείο"], "question": "Τι θα χρειαστεί κάποιος που δεν μπορεί να διαβάσει καθόλου μια οπτική πινακίδα; Συζητήστε μία ακόμη δυνατότητα.", "noteHint": "Η πινακίδα να γράφει…", "barrier": "Η πινακίδα είναι μικρή, ξεθωριασμένη και γράφει μόνο έναν αριθμό."}], "group": 1};
+const lesson = {"file": "01-anakoinosi.html", "title": "Είσοδος και διάδρομος", "intro": "Συγκρίνετε δύο εφαρμόσιμες λύσεις σε τρία περιστατικά της σχολικής καθημερινότητας. Διαλέξτε αφετηρία και εξηγήστε τι χρειάζεται να μάθετε πριν προχωρήσετε.", "scenes": [{"title": "Δύο διαδρομές προς την τάξη", "text": "Ο φύλακας ανοίγει την είσοδο. Από εκεί ως την τάξη υπάρχουν δύο διαδρομές χωρίς σκαλοπάτια. Η πρώτη είναι σύντομη αλλά περνά από την ακάλυπτη αυλή. Η δεύτερη είναι στεγασμένη αλλά κάνει μεγαλύτερο κύκλο. Σήμερα βρέχει και στην τάξη υπάρχουν μαθητές που κουράζονται σε μεγάλες αποστάσεις.", "type": "routes", "from": "Αυλή", "to": "Είσοδος κτιρίου", "object": "Κάδος", "problem": "Ποια λύση θα επιλέγατε ως αφετηρία;", "answers": ["Δίνουμε σαφή σήμανση και για τις δύο διαδρομές και δυνατότητα επιλογής.", "Συζητάμε με τη διεύθυνση αν το τμήμα μπορεί να χρησιμοποιήσει κοντινότερη αίθουσα τις βροχερές ημέρες."], "feedback": "Ο κάδος κλείνει μέρος της διαδρομής. Η ανοιχτή πόρτα και η παρουσία φύλακα δεν εξασφαλίζουν από μόνες τους ελεύθερο πέρασμα.", "action": "Δείτε μία ενδεικτική αλλαγή", "after": "Η εικόνα δείχνει μία πιθανή παρέμβαση. Εξετάστε αν καλύπτει όλα τα δεδομένα της ιστορίας και τι χρειάζεται να συμπληρωθεί.", "people": ["Μαθητής που χρησιμοποιεί αμαξίδιο", "Μαθήτρια με πατερίτσες", "Κάποιος που μεταφέρει μια κούτα"], "question": "Ποιον πρέπει να ρωτήσετε πριν αποφασίσετε; Ποια πληροφορία για τις διαδρομές ή την αίθουσα θα μπορούσε να σας αλλάξει γνώμη;", "noteHint": "Επιλέγουμε… επειδή… Χρειάζεται όμως να…", "barrier": "Οι δύο διαδρομές έχουν διαφορετικούς περιορισμούς ως προς τη βροχή και την απόσταση.", "consequences": ["Η επιλογή διαδρομής αφήνεται στους μαθητές. Χρειάζεται να έχουν κατανοητή πληροφορία για την απόσταση και τη στέγαση πριν ξεκινήσουν.", "Μειώνεται η μετακίνηση όλου του τμήματος. Χρειάζεται διαθέσιμη κατάλληλη αίθουσα και έγκαιρη ενημέρωση για την αλλαγή."]}, {"title": "Τσάντες σε έναν ήδη στενό διάδρομο", "text": "Οι τσάντες έξω από την αίθουσα στενεύουν το πέρασμα. Αν μπουν ανάμεσα στα θρανία, στενεύει η διαδρομή μέσα στην τάξη. Υπάρχει ένα διαθέσιμο ράφι, αλλά βρίσκεται στην άλλη άκρη της αίθουσας.", "type": "path", "from": "Διάδρομος", "to": "Αίθουσα", "object": "Τσάντες", "problem": "Ποια λύση θα επιλέγατε ως αφετηρία;", "answers": ["Κάθε μαθητής κρατά την τσάντα κάτω από το θρανίο του, εφόσον χωρά χωρίς να προεξέχει.", "Το τμήμα χρησιμοποιεί το κοινό ράφι και ορίζει πότε παίρνουν οι μαθητές τα υλικά τους."], "feedback": "Οι τσάντες αφήνουν λιγότερο χώρο και κάποιος μπορεί να σκοντάψει. Το εμπόδιο εμφανίζεται στην καθημερινή χρήση του διαδρόμου.", "action": "Δείτε μία ενδεικτική αλλαγή", "after": "Η εικόνα δείχνει μία πιθανή παρέμβαση. Εξετάστε αν καλύπτει όλα τα δεδομένα της ιστορίας και τι χρειάζεται να συμπληρωθεί.", "people": ["Μαθητής με δυσκολία στην όραση", "Μαθήτρια που χρησιμοποιεί αμαξίδιο", "Οι μαθητές που περνούν στο διάλειμμα"], "question": "Πώς αποφεύγετε να μεταφέρετε απλώς το εμπόδιο σε άλλο σημείο; Ποιος πρέπει να δοκιμάσει τη θέση της τσάντας ή του ραφιού;", "noteHint": "Επιλέγουμε… επειδή… Χρειάζεται όμως να…", "barrier": "Οι τσάντες στενεύουν το πέρασμα.", "consequences": ["Η τσάντα μένει κοντά στον μαθητή. Χρειάζεται να ελεγχθεί αν εμποδίζει τα πόδια, την προσέγγιση στο θρανίο ή το πέρασμα.", "Οι διαδρομές μπορούν να ελευθερωθούν. Χρειάζεται να μπορεί κάθε μαθητής να φτάνει και να χρησιμοποιεί το ράφι χωρίς συνωστισμό."]}, {"title": "Η πινακίδα βοηθά κάποιους, αλλά ποιους;", "text": "Η βιβλιοθήκη έχει μόνο μια μικρή ετικέτα με τον αριθμό 12. Ο υπεύθυνος μπορεί να ετοιμάσει άμεσα νέες πινακίδες. Μαθητές που έρχονται πρώτη φορά και μια μαθήτρια με σοβαρή δυσκολία στην όραση χρειάζονται τρόπο να βρίσκουν τον χώρο.", "type": "sign", "beforeSign": "12", "afterSign": "ΒΙΒΛΙΟΘΗΚΗ · Αίθουσα 12", "problem": "Ποια λύση θα επιλέγατε ως αφετηρία;", "answers": ["Βάζουμε ευδιάκριτο όνομα, αριθμό και απλά βέλη στις διακλαδώσεις.", "Προσθέτουμε και σταθερό τρόπο να ζητά κάποιος προσανατολισμό, ενώ εξετάζουμε σήμανση που μπορεί να χρησιμοποιηθεί και με την αφή."], "feedback": "Ο αριθμός δεν εξηγεί τι υπάρχει στην αίθουσα. Η μικρή και ξεθωριασμένη γραφή δυσκολεύει ακόμη περισσότερο όποιον προσπαθεί να διαβάσει την πινακίδα.", "action": "Δείτε μία ενδεικτική αλλαγή", "after": "Η εικόνα δείχνει μία πιθανή παρέμβαση. Εξετάστε αν καλύπτει όλα τα δεδομένα της ιστορίας και τι χρειάζεται να συμπληρωθεί.", "people": ["Μαθητής που έρχεται πρώτη φορά", "Μαθήτρια με μειωμένη όραση", "Γονέας που επισκέπτεται το σχολείο"], "question": "Τι θα κάνατε άμεσα και τι θα ζητούσατε να ακολουθήσει; Πότε η βοήθεια από άλλον είναι διαθέσιμη και πότε γίνεται εξάρτηση;", "noteHint": "Επιλέγουμε… επειδή… Χρειάζεται όμως να…", "barrier": "Η πινακίδα είναι μικρή, ξεθωριασμένη και γράφει μόνο έναν αριθμό.", "consequences": ["Η οπτική πληροφορία γίνεται σαφέστερη για πολλούς. Δεν επαρκεί για όποιον δεν μπορεί να τη διαβάσει.", "Προσφέρεται επιπλέον τρόπος προσανατολισμού. Χρειάζεται συνεννόηση με τη μαθήτρια και τους αρμόδιους για το τι μπορεί πραγματικά να χρησιμοποιήσει."]}], "group": 1};
 const $ = id => document.getElementById(id);
-const storageKey = 'moveable-2026-12-07-school-barriers-v1-' + lesson.group;
-const blankScene = () => ({answer:null, improved:false, explored:false, people:[], note:''});
+const storageKey = 'moveable-2026-12-07-school-decisions-v2-' + lesson.group;
+const blankScene = () => ({answer:null, improved:false, explored:false, people:[], note:'', evidence:''});
 const state = {active:0, scenes:lesson.scenes.map(blankScene), shared:''};
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey));
@@ -89,10 +89,11 @@ try {
     saved.scenes.forEach((value,index) => {
       if (!value || typeof value !== 'object') return;
       const target = state.scenes[index];
-      if (Number.isInteger(value.answer) && value.answer >= 0 && value.answer < 3) target.answer=value.answer;
+      if (Number.isInteger(value.answer) && value.answer >= 0 && value.answer < 2) target.answer=value.answer;
       target.improved = value.improved === true;
       target.explored = value.explored === true;
       target.people = Array.isArray(value.people) ? [...new Set(value.people.filter(i => Number.isInteger(i) && i>=0 && i<3))] : [];
+      target.evidence = typeof value.evidence === 'string' ? value.evidence.slice(0,400) : '';
       target.note = typeof value.note === 'string' ? value.note.slice(0,350) : '';
     });
     if (Number.isInteger(saved.active) && saved.active >= 0 && saved.active < lesson.scenes.length) state.active=saved.active;
@@ -107,7 +108,9 @@ function save() {
 const escapeText = text => String(text).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 function picture(scene,improved) {
   let content = '';
-  if (scene.type === 'path') {
+  if (scene.type === 'routes') {
+    content='<text x="200" y="35" text-anchor="middle">Δύο διαθέσιμες διαδρομές</text><path class="route" d="M 35 185 H 360"/><path fill="none" stroke="#95531c" stroke-width="7" d="M 35 185 V 75 H 360 V 185"/><text x="200" y="115" text-anchor="middle">Στεγασμένη · μεγαλύτερος κύκλος</text><text x="200" y="230" text-anchor="middle">Σύντομη · ακάλυπτη</text>';
+  } else if (scene.type === 'path') {
     const obstacleY = improved ? 24 : 119;
     content = '<rect class="room" x="12" y="100" width="376" height="115" rx="8"/>' +
       '<path class="route" d="M 40 158 H 360"/><circle class="person" cx="40" cy="158" r="11"/>' +
@@ -131,30 +134,22 @@ function picture(scene,improved) {
       (improved ? '<rect class="room" x="18" y="45" width="247" height="76" rx="12"/><text x="142" y="92" text-anchor="middle">Μία άποψη τη φορά</text><path class="route" d="M 70 122 V 158"/>' :
       '<rect class="obstacle" x="8" y="35" width="384" height="82" rx="12"/><text x="200" y="84" text-anchor="middle">Τρεις φωνές ταυτόχρονα</text><path fill="none" stroke="#95531c" stroke-width="4" d="M 70 120 V 158 M 200 120 V 158 M 330 120 V 158"/>');
   }
-  return '<svg viewBox="0 0 400 270" role="img" aria-label="'+escapeText(improved ? scene.after : scene.text)+'">'+content+'</svg>';
+  return '<svg viewBox="0 0 400 270" role="img" aria-label="'+escapeText('Σχηματική απεικόνιση: '+scene.title)+'">'+content+'</svg>';
 }
 function showDrawing() {
-  const scene=lesson.scenes[state.active]; const work=state.scenes[state.active];
+  const scene=lesson.scenes[state.active];
   const drawing=$('drawing');
   if (scene.type === 'sign' || scene.type === 'instructions') {
     drawing.replaceChildren();
-    const sign=document.createElement('div');
-    sign.className='sign'+(work.improved ? ' large' : '')+(!work.improved && scene.beforeSign.length>70 ? ' long' : '');
-    sign.textContent=work.improved ? scene.afterSign : scene.beforeSign;
-    drawing.append(sign);
-  } else drawing.innerHTML=picture(scene,work.improved);
-  $('drawing-caption').textContent=work.improved ? 'Η εικόνα δείχνει την προτεινόμενη αλλαγή.' : 'Εντοπίστε το εμπόδιο στην αρχική κατάσταση.';
-  $('view-state').textContent=work.improved ? 'Μετά την αλλαγή' : 'Πριν από την αλλαγή';
-  $('after-description').hidden=!work.improved;
-  $('after-description').textContent=scene.after;
-  $('show-before').hidden=!work.explored;
-  $('improve').textContent=scene.action;
-  $('improve').hidden=work.improved;
-  $('show-before').textContent=work.improved ? 'Δείτε ξανά το πριν' : 'Δείτε ξανά την αλλαγή';
+    const sign=document.createElement('div');sign.className='sign'+(scene.beforeSign.length>70 ? ' long' : '');
+    sign.textContent=scene.beforeSign;drawing.append(sign);
+  } else drawing.innerHTML=picture(scene,false);
+  $('drawing-caption').textContent='Σχηματική απεικόνιση των αρχικών δεδομένων.';
+  $('view-state').textContent='Το πλαίσιο της απόφασης';
 }
 function showProblemFeedback() {
   const scene=lesson.scenes[state.active]; const answer=state.scenes[state.active].answer;
-  $('problem-feedback').textContent=answer===null ? '' : answer===scene.correct ? scene.feedback : 'Η περιγραφή αυτή αφορά άλλο εμπόδιο. Ξαναδιαβάστε τι συμβαίνει στη συγκεκριμένη σκηνή και διαλέξτε ξανά.';
+  $('problem-feedback').textContent=answer===null ? '' : scene.consequences[answer];
 }
 function updateReview() {
   $('review-list').replaceChildren();
@@ -162,7 +157,7 @@ function updateReview() {
     const work=state.scenes[index]; const li=document.createElement('li'); const title=document.createElement('strong');
     title.textContent=scene.title;
     const note=document.createElement('p'); note.textContent=work.note.trim() || 'Επιστρέψτε στη σκηνή για να γράψετε την πρότασή σας.';
-    const people=document.createElement('span');people.textContent=work.people.length ? 'Βοηθά: '+work.people.map(i=>scene.people[i]).join(', ')+'.' : 'Διαλέξτε ποιον βοηθά η αλλαγή.';
+    const people=document.createElement('span');people.textContent=work.people.length ? 'Ανάγκες που εξετάζουμε: '+work.people.map(i=>scene.people[i]).join(', ')+'.' : 'Διαλέξτε ποιον βοηθά η αλλαγή.';
     li.append(title,note,people); $('review-list').append(li);
   });
 }
@@ -186,7 +181,7 @@ function showScene(index, focus=false) {
     input.addEventListener('change',()=> {work.people=input.checked ? [...work.people,i] : work.people.filter(value=>value!==i);updateReview();save();});
     label.append(input,document.createTextNode(person));$('people').append(label);
   });
-  $('discussion').textContent=scene.question; $('scene-note').value=work.note; $('scene-note').placeholder=scene.noteHint;
+  $('discussion').textContent=scene.question; $('scene-note').value=work.note; $('scene-note').placeholder=scene.noteHint; $('evidence').value=work.evidence;
   $('scene-note').setCustomValidity('');
   $('previous').disabled=index===0;
   $('next').textContent=index===lesson.scenes.length-1 ? 'Δείτε τις τρεις προτάσεις σας' : 'Επόμενη σκηνή';
@@ -199,8 +194,7 @@ lesson.scenes.forEach((scene,index)=> {
   const button=document.createElement('button');button.type='button';button.textContent=(index+1)+'. '+scene.title;
   button.addEventListener('click',()=> {showScene(index,true);save();});$('scene-tabs').append(button);
 });
-$('improve').addEventListener('click',()=> {const work=state.scenes[state.active];work.improved=true;work.explored=true;showDrawing();save();});
-$('show-before').addEventListener('click',()=> {state.scenes[state.active].improved=!state.scenes[state.active].improved;showDrawing();save();});
+$('evidence').addEventListener('input',event=> {state.scenes[state.active].evidence=event.target.value;save();});
 $('scene-note').addEventListener('input',event=> {state.scenes[state.active].note=event.target.value;event.target.setCustomValidity('');updateReview();save();});
 $('shared-note').value=state.shared;
 $('shared-note').addEventListener('input',event=> {state.shared=event.target.value;save();});
@@ -210,14 +204,14 @@ $('next').addEventListener('click',()=> {
   updateReview();$('review').hidden=false;$('review-title').focus();
 });
 $('prepare').addEventListener('click',()=> {
-  const missing=state.scenes.findIndex((work,index)=>work.answer!==lesson.scenes[index].correct || !work.explored || !work.people.length || !work.note.trim());
+  const missing=state.scenes.findIndex((work,index)=>work.answer===null || !work.people.length || !work.note.trim() || !work.evidence.trim());
   if(missing!==-1) {
-    $('review-feedback').textContent='Στη σκηνή '+(missing+1)+' βρείτε το εμπόδιο, δοκιμάστε την αλλαγή, διαλέξτε ποιον βοηθά και γράψτε μία πρόταση. Μπορείτε να επιστρέψετε από τα κουμπιά των σκηνών.';
+    $('review-feedback').textContent='Στη σκηνή '+(missing+1)+' επιλέξτε αφετηρία, αιτιολογήστε την και γράψτε τι χρειάζεται να μάθετε πριν αποφασίσετε. Μπορείτε να επιστρέψετε από τα κουμπιά των σκηνών.';
     return;
   }
   $('review-feedback').textContent='';
   $('report').value=['MoveAble School · 7 Δεκεμβρίου 2026','Ομάδα '+lesson.group+' · '+lesson.title,...lesson.scenes.map((scene,index)=> {
-    const work=state.scenes[index];return scene.title+'\nΕμπόδιο: '+scene.barrier+'\nΠρόταση: '+work.note.trim()+'\nΒοηθά: '+work.people.map(i=>scene.people[i]).join(', ');
+    const work=state.scenes[index];return scene.title+'\nΕμπόδιο: '+scene.barrier+'\nΑφετηρία: '+scene.answers[work.answer]+'\nΑιτιολόγηση: '+work.note.trim()+'\nΤι χρειάζεται να μάθουμε: '+work.evidence.trim()+'\nΑνάγκες που εξετάσαμε: '+work.people.map(i=>scene.people[i]).join(', ');
   }), 'Από την άλλη ομάδα\n'+(state.shared.trim() || 'Δεν συμπληρώθηκε παράδειγμα.')].join('\n\n');
   $('output').hidden=false;$('report').focus();
 });
