@@ -1,205 +1,234 @@
 <!doctype html>
-<html lang="el">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Μια φόρμα που βοηθά στη διόρθωση · Διαδραστικό εργαστήριο Καθολικού Σχεδιασμού για μαθητές Λυκείου."><title>Μια φόρμα που βοηθά στη διόρθωση · MoveAble School</title><style>:root { color-scheme: light; --ink:#142d29; --muted:#435f59; --green:#155f53; --tint:#e7f4ef; --paper:#f3f6f5; --line:#c6d6d1; }
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Ανακοινώσεις και συζήτηση στην τάξη · Απλή ομαδική δραστηριότητα αναγνώρισης εμποδίων για το MoveAble School."><title>Ανακοινώσεις και συζήτηση στην τάξη · MoveAble School</title><style>:root { color-scheme:light; --ink:#17372e; --muted:#415e54; --green:#155f53; --tint:#e8f4ee; --line:#bfd1c8; --paper:#f3f6f4; --warm:#fff4db; }
 * { box-sizing:border-box; }
 [hidden] { display:none !important; }
-body { margin:0; font:1rem/1.6 system-ui,sans-serif; color:var(--ink); background:var(--paper); }
-a { color:var(--green); }
-.skip { position:absolute; top:-5rem; left:1rem; background:white; padding:1rem; z-index:5; }
-.skip:focus { top:0; }
-header.bar { background:var(--green); color:white; }
-.bar-inner, main, footer { max-width:80rem; margin:auto; padding-inline:clamp(1rem,4vw,3rem); }
-.bar-inner { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.3rem 1rem; padding-block:.8rem; }
+body { margin:0; color:var(--ink); background:var(--paper); font:1rem/1.6 system-ui,sans-serif; }
+header { background:var(--green); color:white; }
+.bar,main,footer { max-width:76rem; margin:auto; padding-inline:clamp(1rem,4vw,3rem); }
+.bar { display:flex; flex-wrap:wrap; gap:.3rem 1rem; align-items:center; justify-content:space-between; padding-block:.8rem; }
 .bar a { color:white; }
+a { color:var(--green); }
 h1,h2,h3,p { margin:0 0 .7rem; }
-h1 { font-size:clamp(2rem,4.6vw,3.8rem); line-height:1.13; letter-spacing:-.03em; max-width:24ch; }
-h2 { font-size:1.5rem; line-height:1.3; }
-h3 { font-size:1.15rem; line-height:1.4; }
-.hero { padding-block:2.1rem 1.4rem; max-width:70ch; }
-.kicker { color:var(--green); font-weight:750; font-size:.9rem; letter-spacing:.03em; }
-.lead { font-size:1.13rem; }
-.plan { display:flex; flex-wrap:wrap; gap:.5rem; padding:0; list-style:none; margin:0 0 1.3rem; }
-.plan li { padding:.45rem .7rem; border:1px solid var(--line); border-radius:.4rem; background:white; }
-section.panel { padding:clamp(1rem,2.4vw,1.8rem); margin-bottom:1.1rem; background:white; border:1px solid var(--line); border-radius:.85rem; }
-.note { border-inline-start:4px solid var(--green); padding:.75rem 1rem; background:var(--tint); margin-block:1rem; }
-.workspace { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:1.4rem; align-items:start; }
-.preview-wrap { min-width:0; position:sticky; top:1rem; }
-.preview { border:1px solid #879f97; border-radius:.65rem; padding:1.2rem; background:white; overflow-wrap:anywhere; }
-.preview h2,.preview h3 { margin-top:.4rem; }
-label,legend { font-weight:700; }
-.field { display:block; margin-block:.85rem; }
-.hint { color:var(--muted); font-weight:400; font-size:.94rem; display:block; margin:.2rem 0 .4rem; }
-input,textarea,select,button { font:inherit; }
-input:not([type=checkbox]):not([type=radio]),textarea,select { width:100%; min-width:0; padding:.55rem .65rem; border:1px solid #738e85; border-radius:.4rem; background:white; color:var(--ink); }
-textarea { resize:vertical; display:block; }
-fieldset { border:1px solid var(--line); border-radius:.4rem; padding:.65rem .8rem; margin:1rem 0; min-width:0; }
-.check { display:flex; align-items:center; gap:.65rem; padding:.4rem 0; min-height:44px; font-weight:500; }
-.check input { width:1.2rem; height:1.2rem; flex:none; }
-button,.button { cursor:pointer; padding:.6rem .85rem; min-height:44px; border:1px solid var(--green); border-radius:.45rem; color:white; background:var(--green); font-weight:650; }
-.secondary { background:white; color:var(--green); }
+h1 { font-size:clamp(2rem,4.5vw,3.8rem); line-height:1.13; letter-spacing:-.03em; max-width:23ch; }
+h2 { font-size:clamp(1.35rem,3vw,1.8rem); line-height:1.3; }
+h3 { font-size:1.12rem; }
+.hero { padding-block:2rem 1rem; max-width:70ch; }
+.lead { font-size:1.1rem; }
+.kicker { font-weight:750; font-size:.9rem; color:var(--green); }
+.plan { list-style:none; display:flex; flex-wrap:wrap; gap:.5rem; padding:0; margin:0 0 1.2rem; }
+.plan li { padding:.45rem .65rem; background:white; border:1px solid var(--line); border-radius:.4rem; }
+.panel { background:white; border:1px solid var(--line); border-radius:.85rem; padding:clamp(1rem,2.4vw,1.8rem); margin-block:1rem; }
+.instructions { padding-inline-start:1.25rem; }
+.instructions li { margin-block:.3rem; }
+.scene-tabs,.tools { display:flex; flex-wrap:wrap; gap:.55rem; margin-block:1rem; align-items:center; }
+button,input,textarea { font:inherit; }
+button { min-height:44px; cursor:pointer; padding:.6rem .8rem; border:1px solid var(--green); background:var(--green); color:white; border-radius:.45rem; font-weight:650; }
+button.secondary { background:white; color:var(--green); }
+button[aria-pressed=true] { outline:2px solid var(--green); outline-offset:2px; }
 button:disabled { opacity:.6; cursor:default; }
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible { outline:3px solid #a34a0a; outline-offset:3px; }
-.tools { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; margin:.9rem 0; }
-.small { font-size:.9rem; color:var(--muted); }
-.result { margin-block:.7rem; padding:.7rem; border-inline-start:4px solid var(--green); background:var(--tint); }
-.result:empty { display:none; }
-.peer-instruction { display:none; }
-.peer-mode .edit-only { display:none; }
-.peer-mode .peer-instruction { display:block; }
-.peer-mode .workspace { grid-template-columns:1fr; }
-.peer-mode .preview-wrap { position:static; max-width:50rem; margin:auto; width:100%; }
-details { margin-block:.8rem; border:1px solid var(--line); border-radius:.4rem; padding:.6rem .8rem; }
-summary { cursor:pointer; font-weight:700; min-height:44px; align-content:center; }
-.step { border-top:1px solid var(--line); padding-block:1rem; }
-.step-controls { display:flex; flex-wrap:wrap; gap:.45rem; }
-.step-controls button { font-size:.9rem; }
-video::cue { font-size:1rem; background:rgba(0,0,0,.9); color:white; }
-video { width:100%; display:block; border-radius:.4rem; background:#112e2b; }
-.bad-format { font-size:.95rem; line-height:1.6; }
-.notice-title { color:#b0202c; }
-.notice-target { color:#17663a; }
-.preview.narrow { max-width:20rem; margin:auto; }
-.preview.mono { filter:grayscale(1); }
-.error { color:#a51928; font-weight:650; }
-.test-error { margin:.2rem 0 .7rem; }
-.confirmation { margin-block:1rem; padding:1rem; background:var(--tint); }
-footer { padding-block:1rem 2rem; color:var(--muted); font-size:.9rem; }
-@media (max-width:56rem) { .workspace { grid-template-columns:1fr; } .preview-wrap { position:static; } }
-@media (prefers-reduced-motion:no-preference) { button:hover { filter:brightness(.94); } }
-@media print { .edit-only,.bar,.tools,.plan,footer { display:none; } .workspace { display:block; } .preview-wrap { position:static; } section.panel { border:0; } }
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible { outline:3px solid #a34a0a; outline-offset:3px; }
+.scene-tabs button { text-align:left; background:white; color:var(--ink); }
+.scene-tabs button[aria-pressed=true] { background:var(--green); color:white; outline:none; }
+.scene-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:1.5rem; align-items:start; }
+.scene-view { background:var(--paper); border:1px solid var(--line); border-radius:.65rem; padding:1rem; }
+.scene-view svg { width:100%; height:auto; display:block; }
+.scene-view svg text { font-family:system-ui,sans-serif; font-size:22px; fill:var(--ink); }
+.scene-view svg .tiny { font-size:20px; }
+.scene-view svg .room { fill:#e6eeea; stroke:#719c8a; stroke-width:2; }
+.scene-view svg .person { fill:#155f53; }
+.scene-view svg .obstacle { fill:#f4d0a6; stroke:#95531c; stroke-width:2; }
+.scene-view svg .route { fill:none; stroke:#155f53; stroke-width:7; stroke-linecap:round; }
+.sign { white-space:pre-line; padding:1.3rem .8rem; margin-block:.7rem; border:2px solid #cad1cd; color:#777f7b; background:white; font-size:.95rem; text-align:center; }
+.sign.large { font-size:1.35rem; font-weight:750; line-height:1.5; border-color:#17372e; color:#17372e; }
+.sign.long { font-size:1rem; }
+.note { background:var(--tint); padding:.75rem 1rem; border-inline-start:4px solid var(--green); margin-block:.8rem; }
+.feedback { background:var(--warm); padding:.75rem; margin-top:.8rem; border-radius:.4rem; }
+.feedback:empty { display:none; }
+fieldset { padding:.7rem .8rem; border:1px solid var(--line); border-radius:.4rem; margin:1rem 0; min-width:0; }
+legend,label { font-weight:700; }
+.radio,.check { display:flex; gap:.65rem; align-items:flex-start; min-height:44px; padding:.45rem 0; font-weight:500; }
+input[type=radio],input[type=checkbox] { margin-top:.35rem; width:1.15rem; height:1.15rem; flex:none; }
+textarea { display:block; width:100%; padding:.65rem; margin-top:.4rem; border:1px solid #789488; border-radius:.4rem; background:white; color:var(--ink); resize:vertical; }
+.caption,.hint { font-size:.94rem; color:var(--muted); }
+.save { min-height:1.5rem; color:var(--muted); font-size:.9rem; }
+.navigation { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem; margin-top:1.3rem; }
+.review-list { padding-inline-start:1.3rem; }
+.review-list li { margin-block:.8rem; overflow-wrap:anywhere; }
+.review-list strong { display:block; }
+details { margin-top:1rem; border-top:1px solid var(--line); padding-top:.7rem; }
+summary { min-height:44px; cursor:pointer; font-weight:700; }
+footer { color:var(--muted); font-size:.9rem; padding-block:1rem 2rem; }
+@media (max-width:56rem) { .scene-grid { grid-template-columns:1fr; } }
+@media print { .tools,.scene-tabs,.navigation,footer { display:none; } .panel { border:0; } }
 </style></head>
-<body>
-<a class="skip" href="#workspace">Μετάβαση στην εργασία</a>
-<header class="bar"><div class="bar-inner"><strong>MoveAble School</strong><a href="index.html">Όλες οι ομάδες</a><span>7 Δεκεμβρίου 2026 · Καθολικός Σχεδιασμός</span></div></header>
-<main>
-<div class="hero"><p class="kicker">Ομάδα 4 · Εργαστήριο στην οθόνη</p><h1>Μια φόρμα που βοηθά στη διόρθωση</h1><p class="lead">Ένας μαθητής δηλώνει συμμετοχή σε σχολικό εργαστήριο. Δοκιμάστε τι γίνεται όταν ξεχάσει ένα πεδίο, κάνει λάθος στον κωδικό ή θέλει να αλλάξει επιλογή πριν επιβεβαιώσει.</p></div>
-<ol class="plan" aria-label="Πρόγραμμα μαθήματος"><li><strong>5΄</strong> Κοινό παράδειγμα</li><li><strong>20΄</strong> Επεξεργασία</li><li><strong>15΄</strong> Δοκιμή άλλης ομάδας</li><li><strong>10΄</strong> Διορθώσεις</li><li><strong>10΄</strong> Παρουσιάσεις</li></ol>
-<section class="panel edit-only"><h2>Η αποστολή σας</h2><p>Ετοιμάστε μια φόρμα με σαφείς ετικέτες, χρήσιμα μηνύματα λάθους και δυνατότητα ελέγχου πριν από την επιβεβαίωση. Η δοκιμαστική φόρμα λειτουργεί μόνο μέσα στη σελίδα.</p><ol><li>Κάντε πρώτα μία δοκιμή χωρίς να αλλάξετε τις ρυθμίσεις. Γράψτε έναν κωδικό με κενό και δείτε αν καταλαβαίνετε τι χρειάζεται διόρθωση.</li><li>Αλλάξτε τις ετικέτες, τις οδηγίες και τα μηνύματα. Ενεργοποιήστε τη διατήρηση των καταχωρίσεων και τον έλεγχο πριν από την επιβεβαίωση.</li><li>Επαναλάβετε τις δοκιμές και αφήστε άλλη ομάδα να ολοκληρώσει τη διαδικασία χρησιμοποιώντας μόνο πληκτρολόγιο.</li></ol><p>Ένα μέλος χειρίζεται τον υπολογιστή και ένα κρατά τις σημειώσεις. Τα υπόλοιπα ελέγχουν τις οδηγίες. Αλλάξτε χειριστή στη μέση της εργασίας.</p><details><summary>Στοιχεία που πρέπει να διατηρήσετε</summary><p>Ο κωδικός δοκιμής είναι <strong>ΔΟΚΙΜΗ-01</strong>. Επιτρέπονται 3 έως 20 γράμματα, αριθμοί ή παύλες. Τα κενά δεν επιτρέπονται.</p><p>Ο μαθητής επιλέγει Ρομποτική ή Φωτογραφία. Και ο κωδικός και η επιλογή εργαστηρίου χρειάζονται πριν ολοκληρωθεί η δοκιμή. Χρησιμοποιήστε μόνο τον φανταστικό κωδικό.</p></details></section>
-<div class="tools"><button type="button" class="secondary" id="peer-mode">Δοκιμή από άλλη ομάδα</button><span class="small" id="save-status" role="status">Το προσχέδιο μένει σε αυτόν τον browser.</span></div>
-<section class="panel" id="workspace" aria-labelledby="workspace-title"><h2 id="workspace-title">Επεξεργαστείτε και δοκιμάστε τη φόρμα</h2><p class="peer-instruction note">Δοκιμάστε έναν κωδικό με κενό, διορθώστε τον και επιλέξτε Ρομποτική. Πριν επιβεβαιώσετε, αλλάξτε την επιλογή σε Φωτογραφία. Κάντε τη διαδικασία με Tab, Enter και τα βελάκια του πληκτρολογίου.</p><div class="workspace"><div class="edit-only"><p>Η φόρμα αφορά ένα υποθετικό σχολικό εργαστήριο. Διορθώστε τον τρόπο που ζητά στοιχεία και εξηγεί τα λάθη.</p>
-<label class="field" for="code-label">Ετικέτα πρώτου πεδίου<input id="code-label" value="" data-save></label>
-<label class="field" for="club-label">Ετικέτα επιλογής εργαστηρίου<input id="club-label" value="" data-save></label>
-<label class="field" for="code-instruction">Οδηγία για τον κωδικό<input id="code-instruction" value="Στοιχείο" data-save></label>
-<label class="field" for="error-empty">Μήνυμα για κενά πεδία<textarea id="error-empty" rows="2" data-save>Λάθος.</textarea></label>
-<label class="field" for="error-code">Μήνυμα για κωδικό που έχει κενά<textarea id="error-code" rows="2" data-save>Μη έγκυρο.</textarea></label>
-<label class="check"><input id="labels-visible" type="checkbox" data-save>Κρατάμε τις ετικέτες και τις οδηγίες πάνω από τα πεδία.</label>
-<label class="check"><input id="preserve-values" type="checkbox" data-save>Κρατάμε όσα γράφτηκαν όταν εμφανίζεται λάθος.</label>
-<label class="check"><input id="review-enabled" type="checkbox" data-save>Δείχνουμε σύνοψη με δυνατότητα διόρθωσης πριν από την επιβεβαίωση.</label>
-<div class="note"><strong>Δοκιμές που πρέπει να κάνετε</strong><ol><li>Αφήστε κενά και πατήστε συνέχεια.</li><li>Γράψτε «ΔΟΚΙΜΗ 01» με κενό.</li><li>Διορθώστε σε «ΔΟΚΙΜΗ-01» και επιλέξτε εργαστήριο.</li><li>Πριν επιβεβαιώσετε, αλλάξτε το εργαστήριο.</li><li>Κάντε την ίδια διαδικασία μόνο με Tab, Enter και τα βελάκια του πληκτρολογίου.</li></ol></div>
-</div>
-<div class="preview-wrap"><h3>Προεπισκόπηση</h3><div class="preview"><h3>Δοκιμαστική δήλωση συμμετοχής</h3><p>Χρησιμοποιήστε τον φανταστικό κωδικό ΔΟΚΙΜΗ-01.</p>
-<form id="trial-form" novalidate><label id="trial-code-label" for="trial-code">Κωδικός</label><p class="hint" id="trial-hint"></p><input id="trial-code" autocomplete="off" placeholder="Στοιχείο" aria-label="Κωδικός δοκιμής" aria-describedby="trial-hint trial-code-error"><p id="trial-code-error" class="error test-error" role="status"></p>
-<fieldset id="trial-club"><legend id="trial-club-label">Επιλογή</legend><label class="check"><input type="radio" name="trial-club" value="robotics">Ρομποτική</label><label class="check"><input type="radio" name="trial-club" value="photography">Φωτογραφία</label></fieldset><p id="trial-club-error" class="error test-error" role="status"></p>
-<button type="submit">Συνέχεια</button></form>
-<div class="confirmation" id="trial-review" hidden><h3>Ελέγξτε πριν επιβεβαιώσετε</h3><p id="trial-summary"></p><div class="tools"><button type="button" class="secondary" id="trial-edit">Διόρθωση στοιχείων</button><button type="button" id="trial-confirm">Επιβεβαίωση δοκιμής</button></div></div>
-<p class="result" id="trial-done" role="status"></p></div>
-</div></div></section>
-<section class="panel" aria-labelledby="reflection-title"><h2 id="reflection-title">Τι έδειξε η δοκιμή;</h2><p>Δώστε τον χειρισμό σε άλλη ομάδα. Αφήστε την να ολοκληρώσει την αποστολή χωρίς προφορική βοήθεια. Μετά συζητήστε τα σημεία όπου δυσκολεύτηκε.</p><label class="field" for="before-note">Τι δυσκόλευε τον χρήστη στην αρχική εκδοχή;<textarea id="before-note" rows="2" maxlength="600" data-save></textarea></label><label class="field" for="peer-note">Τι κατάφερε ή τι δυσκολεύτηκε να κάνει η άλλη ομάδα;<textarea id="peer-note" rows="2" maxlength="600" data-save></textarea></label><label class="field" for="after-note">Ποια διόρθωση κάνατε μετά τη δοκιμή;<textarea id="after-note" rows="2" maxlength="600" data-save></textarea></label><div class="tools"><button type="button" id="make-report">Ετοιμάστε το αποτέλεσμα</button></div><div id="report-output" hidden><label class="field" for="report">Το αποτέλεσμα της ομάδας<textarea id="report" rows="9" readonly></textarea></label><div class="tools"><button type="button" class="secondary" id="copy-report">Αντιγραφή</button><button type="button" class="secondary" id="download-report">Λήψη αρχείου κειμένου</button></div><p id="report-status" role="status"></p></div></section>
-<section class="panel"><h2>Στην παρουσίαση της τάξης</h2><p>Δείξτε μία αλλαγή που κάνατε. Εξηγήστε ποιο εμπόδιο αντιμετωπίζει και σε ποιες συνθήκες βοηθά. Αναφέρετε τι έδειξε η δοκιμή των συμμαθητών σας.</p><p><strong>Πρόληψη και διόρθωση λάθους, με σαφείς οδηγίες και περισσότερο έλεγχο στον χρήστη.</strong></p></section>
-</main>
-<footer><p>Εκπαιδευτικά παραδείγματα για υποθετικές σχολικές εργασίες. Χρησιμοποιήστε φανταστικά στοιχεία όπου ζητούνται δοκιμαστικές καταχωρίσεις. Οι προτάσεις αποθηκεύονται σε αυτή τη συσκευή. Στο τέλος μπορείτε να τις αντιγράψετε ή να τις κατεβάσετε.</p><p><a href="https://design.ncsu.edu/research/center-for-universal-design/">Αρχές Καθολικού Σχεδιασμού · NC State</a></p></footer>
+<body><header><div class="bar"><strong>MoveAble School</strong><a href="index.html?v=school-barriers-2">Όλες οι ομάδες</a><span>7 Δεκεμβρίου 2026</span></div></header>
+<main><div class="hero"><p class="kicker">Ομάδα 4 · Εμπόδια στο σχολικό περιβάλλον</p><h1>Ανακοινώσεις και συζήτηση στην τάξη</h1><p class="lead">Μια πληροφορία μπορεί να ειπωθεί και κάποιος να μην την έχει λάβει. Δείτε τι βοηθά τους μαθητές να μάθουν την αλλαγή αίθουσας, να καταλάβουν και να πάρουν μέρος στη συζήτηση.</p></div>
+<ul class="plan" aria-label="Προτεινόμενος ρυθμός ολόκληρου του μαθήματος"><li><strong>5΄</strong> Κοινή εισαγωγή</li><li><strong>20΄</strong> Οι τρεις σκηνές</li><li><strong>15΄</strong> Συζήτηση με άλλη ομάδα</li><li><strong>10΄</strong> Συμπλήρωση προτάσεων</li><li><strong>10΄</strong> Παρουσίαση στην τάξη</li></ul>
+<section class="panel"><h2>Τι κάνετε στην οθόνη</h2><ol class="instructions"><li>Διαβάστε τη μικρή ιστορία και βρείτε το εμπόδιο.</li><li>Πατήστε το κουμπί της αλλαγής. Συγκρίνετε το πριν και το μετά.</li><li>Διαλέξτε ποιον βοηθά και γράψτε μία σύντομη πρόταση.</li></ol><p>Σε κάθε σκηνή χειρίζεται τον υπολογιστή άλλο μέλος της ομάδας. Όλοι συζητούν πριν απαντήσουν.</p></section>
+<noscript><p>Για τη δραστηριότητα χρειάζεται ενεργοποιημένη JavaScript.</p></noscript>
+<nav class="scene-tabs" id="scene-tabs" aria-label="Οι τρεις σκηνές"></nav>
+<section class="panel" aria-labelledby="scene-title"><p class="kicker" id="scene-number"></p><h2 id="scene-title" tabindex="-1"></h2><p id="scene-text"></p>
+<div class="scene-grid"><div><div class="scene-view"><p class="kicker" id="view-state">Πριν από την αλλαγή</p><div id="drawing"></div><p class="caption" id="drawing-caption"></p></div><div class="tools"><button type="button" id="improve"></button><button type="button" class="secondary" id="show-before" hidden>Δείτε ξανά το πριν</button></div><p class="note" id="after-description" hidden></p></div>
+<div><fieldset id="problem-options"><legend id="problem-question"></legend></fieldset><p class="feedback" id="problem-feedback" role="status"></p><fieldset id="people"><legend>Ποιον μπορεί να βοηθήσει η αλλαγή;</legend></fieldset><p class="hint">Διαλέξτε έναν ή περισσότερους και πείτε στην ομάδα πώς βοηθά τον καθένα.</p><label for="scene-note">Γράψτε μία πρόταση για τη βελτίωση</label><textarea id="scene-note" rows="2" maxlength="350"></textarea><p class="save" id="save-status" role="status"></p></div></div>
+<details><summary>Μια ερώτηση για την ομάδα</summary><p id="discussion"></p></details>
+<div class="navigation"><button class="secondary" type="button" id="previous">Προηγούμενη σκηνή</button><button type="button" id="next">Επόμενη σκηνή</button></div></section>
+<section class="panel" id="review" aria-labelledby="review-title" hidden><h2 id="review-title" tabindex="-1">Οι τρεις προτάσεις σας</h2><ol class="review-list" id="review-list"></ol><h3>Συζητήστε με άλλη ομάδα</h3><p>Οι ομάδες 1 και 2 συζητούν μεταξύ τους. Το ίδιο κάνουν οι ομάδες 3 και 4. Διαβάστε μία πρόταση και εξηγήστε ποιον βοηθά. Ρωτήστε την άλλη ομάδα ποιος ακόμη θα μπορούσε να ωφεληθεί.</p><label for="shared-note">Ποιο παράδειγμα της άλλης ομάδας θέλετε να κρατήσετε;</label><textarea id="shared-note" rows="2" maxlength="400"></textarea><div class="tools"><button type="button" id="prepare">Ετοιμάστε το αποτέλεσμα</button></div><p id="review-feedback" class="feedback" role="status"></p>
+<div id="output" hidden><label for="report">Υλικό για τον αρχικό χάρτη εμποδίων του ομίλου</label><textarea id="report" rows="9" readonly></textarea><div class="tools"><button class="secondary" id="copy" type="button">Αντιγραφή</button><button class="secondary" id="download" type="button">Λήψη αρχείου κειμένου</button></div><p id="output-status" role="status"></p></div></section>
+<section class="panel"><h2>Τι κρατάμε από το μάθημα</h2><p>Ένα σχολείο χρειάζεται να επιτρέπει στους μαθητές να φτάνουν στους χώρους, να χρησιμοποιούν όσα χρειάζονται, να καταλαβαίνουν τις πληροφορίες και να συμμετέχουν μαζί με τους άλλους.</p><p>Στην παρουσίαση πείτε ένα εμπόδιο, μία αλλαγή και δύο ανθρώπους που βοηθά η αλλαγή.</p></section>
+</main><footer><p>Οι σκηνές είναι υποθετικά παραδείγματα. Τα σχήματα δείχνουν την ιδέα της αλλαγής. Οι απαντήσεις αποθηκεύονται σε αυτή τη συσκευή και μπορούν να κατέβουν ως αρχείο κειμένου.</p><p><a href="https://www.bromley.gov.uk/special-educational-needs/guide-physical-accessibility-schools-parents-carers">Οδηγός σχολικής προσβασιμότητας · Bromley</a> · <a href="https://design.ncsu.edu/research/center-for-universal-design/">Καθολικός Σχεδιασμός · NC State</a></p></footer>
 <script>
 'use strict';
+const lesson = {"file": "04-forma.html", "title": "Ανακοινώσεις και συζήτηση στην τάξη", "intro": "Μια πληροφορία μπορεί να ειπωθεί και κάποιος να μην την έχει λάβει. Δείτε τι βοηθά τους μαθητές να μάθουν την αλλαγή αίθουσας, να καταλάβουν και να πάρουν μέρος στη συζήτηση.", "scenes": [{"title": "Η ανακοίνωση από το μεγάφωνο", "text": "Το σχολείο ανακοινώνει από το μεγάφωνο ότι το Α1 θα κάνει την επόμενη ώρα μάθημα στην αίθουσα 3. Η Άννα δυσκολεύεται στην ακοή. Στον πίνακα ανακοινώσεων δεν έχει γραφτεί τίποτα.", "type": "instructions", "beforeSign": "Ανακοίνωση μόνο από το μεγάφωνο", "afterSign": "Α1 · ΕΠΟΜΕΝΗ ΩΡΑ\nΜάθημα στην αίθουσα 3.\nΙσόγειο, δίπλα στη βιβλιοθήκη.", "problem": "Πώς μπορεί να χαθεί η πληροφορία;", "answers": ["Η πληροφορία δίνεται μόνο με ήχο.", "Η πληροφορία βρίσκεται σε ψηλό ράφι.", "Η πληροφορία έχει πολύ μικρά γράμματα."], "correct": 0, "feedback": "Όταν η ανακοίνωση δίνεται μόνο από το μεγάφωνο, κάποιοι μαθητές μπορεί να μην την ακούσουν ή να χάσουν μέρος της.", "action": "Προσθέστε την ίδια ανακοίνωση γραπτά στον πίνακα της τάξης", "after": "Οι μαθητές μπορούν να ακούσουν και να διαβάσουν την ίδια πληροφορία. Η Άννα ξέρει πού θα γίνει το επόμενο μάθημα.", "people": ["Μαθήτρια με δυσκολία στην ακοή", "Μαθητής που δεν άκουσε λόγω θορύβου", "Κάποιος που χρειάζεται να ξαναδεί τον αριθμό της αίθουσας"], "question": "Ποια στοιχεία πρέπει να είναι ίδια στην προφορική και στη γραπτή ανακοίνωση;", "noteHint": "Η αλλαγή αίθουσας να…", "barrier": "Η αλλαγή αίθουσας ανακοινώνεται μόνο με ήχο."}, {"title": "Όλοι μιλούν μαζί", "text": "Η ομάδα διαλέγει ένα βιβλίο για παρουσίαση. Τρεις μαθητές μιλούν ταυτόχρονα. Η Άννα δεν ξεχωρίζει ποιος λέει τι και ο Πέτρος δυσκολεύεται να συγκεντρωθεί στη συζήτηση.", "type": "talk", "problem": "Τι εμποδίζει τη συμμετοχή στη συζήτηση;", "answers": ["Η αλλαγή της αίθουσας.", "Οι φωνές που ακούγονται ταυτόχρονα.", "Η θέση των υλικών της εργασίας."], "correct": 1, "feedback": "Όταν οι φωνές καλύπτουν η μία την άλλη, οι πληροφορίες χάνονται και κάποιοι μαθητές δυσκολεύονται να πουν ή να ακούσουν τη γνώμη τους.", "action": "Δώστε τον λόγο σε έναν μαθητή κάθε φορά", "after": "Η ομάδα ακούει μία άποψη κάθε φορά. Όποιος μιλά στρέφεται προς τους άλλους και αφήνει χρόνο για απάντηση.", "people": ["Η Άννα που δυσκολεύεται στην ακοή", "Ο Πέτρος που χρειάζεται λιγότερους περισπασμούς", "Όλα τα μέλη που θέλουν να ακουστούν"], "question": "Πώς θα καταλαβαίνει η ομάδα ποιος έχει τον λόγο; Προτείνετε έναν απλό τρόπο.", "noteHint": "Στη συζήτηση να…", "barrier": "Οι μαθητές μιλούν ταυτόχρονα και οι φωνές καλύπτουν η μία την άλλη."}, {"title": "Μια μεγάλη οδηγία", "text": "Ο καθηγητής ζητά από τις ομάδες να διαλέξουν βιβλίο, να βρουν τίτλο και συγγραφέα και να εξηγήσουν την επιλογή τους. Όλα γράφονται στον πίνακα σε μία μεγάλη παράγραφο. Ο Πέτρος δεν ξέρει από πού να αρχίσει.", "type": "instructions", "beforeSign": "Διαλέξτε ένα βιβλίο βρείτε τον τίτλο και τον συγγραφέα του και μετά πείτε στην ομάδα γιατί το διαλέξατε.", "afterSign": "1. Διαλέξτε ένα βιβλίο.\n2. Βρείτε τίτλο και συγγραφέα.\n3. Πείτε γιατί το διαλέξατε.", "problem": "Ποια αλλαγή θα κάνει την οδηγία πιο εύκολη στη χρήση;", "answers": ["Μεγαλύτερη απόσταση ανάμεσα στα θρανία.", "Μια πινακίδα στην πόρτα της βιβλιοθήκης.", "Σύντομα βήματα με τη σειρά που θα γίνουν."], "correct": 2, "feedback": "Ο χωρισμός σε βήματα βοηθά να καταλάβει κάποιος πού ξεκινά, τι ακολουθεί και τι έχει ήδη ολοκληρώσει.", "action": "Χωρίστε την οδηγία σε τρία αριθμημένα βήματα", "after": "Η εργασία παραμένει η ίδια. Ο Πέτρος και η ομάδα του μπορούν να ξεκινήσουν από το πρώτο βήμα και να επιστρέφουν στις οδηγίες όσο δουλεύουν.", "people": ["Μαθητής που χρειάζεται βοήθεια για να οργανώσει τη δουλειά του", "Μαθήτρια που μαθαίνει ακόμη καλά ελληνικά", "Κάποιος που έχασε μέρος της προφορικής εξήγησης"], "question": "Πώς θα δείτε αν η ομάδα κατάλαβε τι πρέπει να κάνει πρώτα;", "noteHint": "Η οδηγία να…", "barrier": "Η οδηγία είναι γραμμένη σε μία παράγραφο χωρίς χωριστά βήματα."}], "group": 4};
 const $ = id => document.getElementById(id);
-const storageKey = 'moveable-2026-12-07-04-forma-v1';
-const editable = [...document.querySelectorAll('[data-save]')];
-let restored = {};
-try { restored = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
-for (const field of editable) {
-  const saved = restored[field.id];
-  if (field.type === 'checkbox' && typeof saved === 'boolean') field.checked = saved;
-  else if (typeof saved === 'string') field.value = saved;
+const storageKey = 'moveable-2026-12-07-school-barriers-v1-' + lesson.group;
+const blankScene = () => ({answer:null, improved:false, explored:false, people:[], note:''});
+const state = {active:0, scenes:lesson.scenes.map(blankScene), shared:''};
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  if (saved && Array.isArray(saved.scenes) && saved.scenes.length === lesson.scenes.length) {
+    saved.scenes.forEach((value,index) => {
+      if (!value || typeof value !== 'object') return;
+      const target = state.scenes[index];
+      if (Number.isInteger(value.answer) && value.answer >= 0 && value.answer < 3) target.answer=value.answer;
+      target.improved = value.improved === true;
+      target.explored = value.explored === true;
+      target.people = Array.isArray(value.people) ? [...new Set(value.people.filter(i => Number.isInteger(i) && i>=0 && i<3))] : [];
+      target.note = typeof value.note === 'string' ? value.note.slice(0,350) : '';
+    });
+    if (Number.isInteger(saved.active) && saved.active >= 0 && saved.active < lesson.scenes.length) state.active=saved.active;
+    if (typeof saved.shared === 'string') state.shared=saved.shared.slice(0,400);
+  }
+} catch {}
+function save() {
+  try { localStorage.setItem(storageKey,JSON.stringify(state)); $('save-status').textContent='Οι απαντήσεις αποθηκεύτηκαν σε αυτή τη συσκευή.'; }
+  catch { $('save-status').textContent='Στο τέλος κρατήστε το αποτέλεσμα με αντιγραφή ή λήψη αρχείου.'; }
+  $('output').hidden=true;
 }
-function saveWork() {
-  const values = {};
-  for (const field of editable) values[field.id] = field.type === 'checkbox' ? field.checked : field.value;
-  try { localStorage.setItem(storageKey, JSON.stringify(values)); $('save-status').textContent = 'Το προσχέδιο αποθηκεύτηκε σε αυτή τη συσκευή.'; }
-  catch { $('save-status').textContent = 'Χρησιμοποιήστε τη λήψη αρχείου για να κρατήσετε το αποτέλεσμα.'; }
-  $('report-output').hidden = true;
+const escapeText = text => String(text).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+function picture(scene,improved) {
+  let content = '';
+  if (scene.type === 'path') {
+    const obstacleY = improved ? 24 : 119;
+    content = '<rect class="room" x="12" y="100" width="376" height="115" rx="8"/>' +
+      '<path class="route" d="M 40 158 H 360"/><circle class="person" cx="40" cy="158" r="11"/>' +
+      '<rect class="obstacle" x="147" y="'+obstacleY+'" width="106" height="73" rx="8"/>' +
+      '<text x="200" y="'+(obstacleY+44)+'" text-anchor="middle">'+escapeText(scene.object)+'</text>' +
+      '<text x="18" y="250">'+escapeText(scene.from)+'</text><text x="382" y="250" text-anchor="end">'+escapeText(scene.to)+'</text>';
+  } else if (scene.type === 'desk') {
+    content = '<rect class="room" x="228" y="95" width="120" height="85" rx="6"/><text x="288" y="145" text-anchor="middle">Ομάδα</text>' +
+      '<circle class="person" cx="258" cy="65" r="14"/><circle class="person" cx="327" cy="65" r="14"/>' +
+      (improved ? '<path class="route" d="M 40 215 H 198 V 158"/><circle class="person" cx="198" cy="155" r="17"/><text x="198" y="255" text-anchor="middle">Ελένη</text>' :
+      '<circle class="person" cx="50" cy="170" r="17"/><text x="50" y="212" text-anchor="middle">Ελένη</text><rect class="obstacle" x="115" y="132" width="88" height="58" rx="6"/><text x="159" y="167" text-anchor="middle">Καρέκλες</text>');
+  } else if (scene.type === 'shelf') {
+    content = '<rect class="room" x="28" y="32" width="344" height="192" rx="7"/><path fill="none" stroke="#719c8a" stroke-width="5" d="M 28 92 H 372 M 28 150 H 372"/>' +
+      (improved ? '<rect fill="#fff" stroke="#17372e" stroke-width="3" x="111" y="155" width="178" height="50"/><text x="200" y="188" text-anchor="middle">Βιβλία στο τραπέζι</text>' :
+      '<rect class="obstacle" x="128" y="44" width="144" height="39" rx="4"/><text x="200" y="72" text-anchor="middle">Βιβλία</text>');
+  } else if (scene.type === 'seats') {
+    content = improved ? '<rect class="room" x="140" y="85" width="160" height="90" rx="7"/><text x="220" y="138" text-anchor="middle">Παρέα</text><circle class="person" cx="105" cy="132" r="17"/><circle class="person" cx="185" cy="55" r="14"/><circle class="person" cx="265" cy="55" r="14"/><text x="105" y="215" text-anchor="middle">Άρης</text>' :
+      '<rect class="room" x="190" y="45" width="196" height="132" rx="6"/><text x="288" y="112" text-anchor="middle">Παρέα</text><rect class="obstacle" x="164" y="177" width="222" height="27"/><text x="270" y="243" text-anchor="middle">Σκαλοπάτι</text><circle class="person" cx="64" cy="177" r="17"/><text x="64" y="221" text-anchor="middle">Άρης</text>';
+  } else if (scene.type === 'talk') {
+    content = '<circle class="person" cx="70" cy="200" r="17"/><circle class="person" cx="200" cy="200" r="17"/><circle class="person" cx="330" cy="200" r="17"/>' +
+      (improved ? '<rect class="room" x="18" y="45" width="247" height="76" rx="12"/><text x="142" y="92" text-anchor="middle">Μία άποψη τη φορά</text><path class="route" d="M 70 122 V 158"/>' :
+      '<rect class="obstacle" x="8" y="35" width="384" height="82" rx="12"/><text x="200" y="84" text-anchor="middle">Τρεις φωνές ταυτόχρονα</text><path fill="none" stroke="#95531c" stroke-width="4" d="M 70 120 V 158 M 200 120 V 158 M 330 120 V 158"/>');
+  }
+  return '<svg viewBox="0 0 400 270" role="img" aria-label="'+escapeText(improved ? scene.after : scene.text)+'">'+content+'</svg>';
 }
-function invalidateTrial() {
-  $('trial-review').hidden = true; $('trial-done').textContent = ''; $('trial-form').hidden = false;
+function showDrawing() {
+  const scene=lesson.scenes[state.active]; const work=state.scenes[state.active];
+  const drawing=$('drawing');
+  if (scene.type === 'sign' || scene.type === 'instructions') {
+    drawing.replaceChildren();
+    const sign=document.createElement('div');
+    sign.className='sign'+(work.improved ? ' large' : '')+(!work.improved && scene.beforeSign.length>70 ? ' long' : '');
+    sign.textContent=work.improved ? scene.afterSign : scene.beforeSign;
+    drawing.append(sign);
+  } else drawing.innerHTML=picture(scene,work.improved);
+  $('drawing-caption').textContent=work.improved ? 'Η εικόνα δείχνει την προτεινόμενη αλλαγή.' : 'Εντοπίστε το εμπόδιο στην αρχική κατάσταση.';
+  $('view-state').textContent=work.improved ? 'Μετά την αλλαγή' : 'Πριν από την αλλαγή';
+  $('after-description').hidden=!work.improved;
+  $('after-description').textContent=scene.after;
+  $('show-before').hidden=!work.explored;
+  $('improve').textContent=scene.action;
+  $('improve').hidden=work.improved;
+  $('show-before').textContent=work.improved ? 'Δείτε ξανά το πριν' : 'Δείτε ξανά την αλλαγή';
 }
-function render() {
-  const showLabels = $('labels-visible').checked;
-  $('trial-code-label').hidden = !showLabels;
-  $('trial-club-label').textContent = showLabels ? ($('club-label').value || 'Εργαστήριο') : 'Επιλογή';
-  $('trial-hint').hidden = !showLabels;
-  $('trial-code-label').textContent = $('code-label').value || 'Κωδικός';
-  $('trial-hint').textContent = $('code-instruction').value;
-  $('trial-code').placeholder = $('code-label').value || 'Στοιχείο';
-  $('trial-code').setAttribute('aria-label', showLabels ? ($('code-label').value || 'Κωδικός') : 'Κωδικός δοκιμής');
-  invalidateTrial();
+function showProblemFeedback() {
+  const scene=lesson.scenes[state.active]; const answer=state.scenes[state.active].answer;
+  $('problem-feedback').textContent=answer===null ? '' : answer===scene.correct ? scene.feedback : 'Η περιγραφή αυτή αφορά άλλο εμπόδιο. Ξαναδιαβάστε τι συμβαίνει στη συγκεκριμένη σκηνή και διαλέξτε ξανά.';
 }
-$('trial-form').addEventListener('submit', event => {
-  event.preventDefault();
-  const code = $('trial-code');
-  const club = document.querySelector('input[name="trial-club"]:checked');
-  $('trial-code-error').textContent = ''; $('trial-club-error').textContent = '';
-  const emptyCode = !code.value.trim();
-  const invalidCode = !emptyCode && !/^[\p{L}\p{N}-]{3,20}$/u.test(code.value.trim());
-  const emptyClub = !club;
-  code.setAttribute('aria-invalid', String(emptyCode || invalidCode));
-  $('trial-club').setAttribute('aria-describedby', 'trial-club-error');
-  if (emptyCode || invalidCode || emptyClub) {
-    if (emptyCode || invalidCode) $('trial-code-error').textContent = (invalidCode ? $('error-code').value : $('error-empty').value) || 'Λάθος.';
-    if (emptyClub) $('trial-club-error').textContent = $('error-empty').value || 'Λάθος.';
-    if (!$('preserve-values').checked) { code.value = ''; document.querySelectorAll('input[name="trial-club"]').forEach(radio => { radio.checked = false; }); }
-    (emptyCode || invalidCode ? code : document.querySelector('input[name="trial-club"]')).focus();
+function updateReview() {
+  $('review-list').replaceChildren();
+  lesson.scenes.forEach((scene,index) => {
+    const work=state.scenes[index]; const li=document.createElement('li'); const title=document.createElement('strong');
+    title.textContent=scene.title;
+    const note=document.createElement('p'); note.textContent=work.note.trim() || 'Επιστρέψτε στη σκηνή για να γράψετε την πρότασή σας.';
+    const people=document.createElement('span');people.textContent=work.people.length ? 'Βοηθά: '+work.people.map(i=>scene.people[i]).join(', ')+'.' : 'Διαλέξτε ποιον βοηθά η αλλαγή.';
+    li.append(title,note,people); $('review-list').append(li);
+  });
+}
+function showScene(index, focus=false) {
+  state.active=index;
+  const scene=lesson.scenes[index]; const work=state.scenes[index];
+  $('scene-number').textContent='Σκηνή '+(index+1)+' από '+lesson.scenes.length;
+  $('scene-title').textContent=scene.title; $('scene-text').textContent=scene.text;
+  $('problem-question').textContent=scene.problem;
+  $('problem-options').querySelectorAll('label').forEach(el=>el.remove());
+  scene.answers.forEach((answer,i) => {
+    const label=document.createElement('label');label.className='radio';
+    const input=document.createElement('input'); input.type='radio';input.name='problem';input.checked=work.answer===i;
+    input.addEventListener('change',()=> {work.answer=i;showProblemFeedback();save();});
+    label.append(input,document.createTextNode(answer));$('problem-options').append(label);
+  });
+  $('people').querySelectorAll('label').forEach(el=>el.remove());
+  scene.people.forEach((person,i)=> {
+    const label=document.createElement('label');label.className='check';
+    const input=document.createElement('input'); input.type='checkbox';input.checked=work.people.includes(i);
+    input.addEventListener('change',()=> {work.people=input.checked ? [...work.people,i] : work.people.filter(value=>value!==i);updateReview();save();});
+    label.append(input,document.createTextNode(person));$('people').append(label);
+  });
+  $('discussion').textContent=scene.question; $('scene-note').value=work.note; $('scene-note').placeholder=scene.noteHint;
+  $('scene-note').setCustomValidity('');
+  $('previous').disabled=index===0;
+  $('next').textContent=index===lesson.scenes.length-1 ? 'Δείτε τις τρεις προτάσεις σας' : 'Επόμενη σκηνή';
+  [...$('scene-tabs').children].forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+  $('save-status').textContent='';
+  showDrawing();showProblemFeedback();
+  if (focus) $('scene-title').focus();
+}
+lesson.scenes.forEach((scene,index)=> {
+  const button=document.createElement('button');button.type='button';button.textContent=(index+1)+'. '+scene.title;
+  button.addEventListener('click',()=> {showScene(index,true);save();});$('scene-tabs').append(button);
+});
+$('improve').addEventListener('click',()=> {const work=state.scenes[state.active];work.improved=true;work.explored=true;showDrawing();save();});
+$('show-before').addEventListener('click',()=> {state.scenes[state.active].improved=!state.scenes[state.active].improved;showDrawing();save();});
+$('scene-note').addEventListener('input',event=> {state.scenes[state.active].note=event.target.value;event.target.setCustomValidity('');updateReview();save();});
+$('shared-note').value=state.shared;
+$('shared-note').addEventListener('input',event=> {state.shared=event.target.value;save();});
+$('previous').addEventListener('click',()=> {if(state.active>0) {showScene(state.active-1,true);save();}});
+$('next').addEventListener('click',()=> {
+  if(state.active<lesson.scenes.length-1) {showScene(state.active+1,true);save();return;}
+  updateReview();$('review').hidden=false;$('review-title').focus();
+});
+$('prepare').addEventListener('click',()=> {
+  const missing=state.scenes.findIndex((work,index)=>work.answer!==lesson.scenes[index].correct || !work.explored || !work.people.length || !work.note.trim());
+  if(missing!==-1) {
+    $('review-feedback').textContent='Στη σκηνή '+(missing+1)+' βρείτε το εμπόδιο, δοκιμάστε την αλλαγή, διαλέξτε ποιον βοηθά και γράψτε μία πρόταση. Μπορείτε να επιστρέψετε από τα κουμπιά των σκηνών.';
     return;
   }
-  $('trial-form').hidden = true;
-  if ($('review-enabled').checked) {
-    $('trial-summary').textContent = 'Κωδικός: ' + code.value.trim() + ' · Εργαστήριο: ' + (club.value === 'robotics' ? 'Ρομποτική' : 'Φωτογραφία');
-    $('trial-review').hidden = false; $('trial-edit').focus();
-  } else {
-    $('trial-done').textContent = 'Η δοκιμαστική εγγραφή ολοκληρώθηκε. Θέλατε να ελέγξετε κάτι πριν από αυτό το βήμα;';
-  }
+  $('review-feedback').textContent='';
+  $('report').value=['MoveAble School · 7 Δεκεμβρίου 2026','Ομάδα '+lesson.group+' · '+lesson.title,...lesson.scenes.map((scene,index)=> {
+    const work=state.scenes[index];return scene.title+'\nΕμπόδιο: '+scene.barrier+'\nΠρόταση: '+work.note.trim()+'\nΒοηθά: '+work.people.map(i=>scene.people[i]).join(', ');
+  }), 'Από την άλλη ομάδα\n'+(state.shared.trim() || 'Δεν συμπληρώθηκε παράδειγμα.')].join('\n\n');
+  $('output').hidden=false;$('report').focus();
 });
-$('trial-edit').addEventListener('click', () => { invalidateTrial(); $('trial-code').focus(); });
-$('trial-confirm').addEventListener('click', () => { $('trial-review').hidden = true; $('trial-done').textContent = 'Η δοκιμαστική εγγραφή ολοκληρώθηκε.'; });
-$('trial-code').addEventListener('input', () => {
-  $('trial-code').removeAttribute('aria-invalid'); $('trial-code-error').textContent = '';
+$('copy').addEventListener('click',async()=> {
+  try {await navigator.clipboard.writeText($('report').value);$('output-status').textContent='Το αποτέλεσμα αντιγράφηκε.';}
+  catch {$('report').select();$('output-status').textContent='Το κείμενο επιλέχθηκε. Χρησιμοποιήστε την αντιγραφή της συσκευής σας.';}
 });
-for (const radio of document.querySelectorAll('input[name="trial-club"]')) radio.addEventListener('change', () => { $('trial-club-error').textContent = ''; });
-function artifactReport() { return [
-  'Ετικέτες και οδηγίες\n' + [$('code-label').value,$('club-label').value,$('code-instruction').value].join('\n'),
-  'Μήνυμα για κενά πεδία\n'+$('error-empty').value,
-  'Μήνυμα για μη έγκυρο κωδικό\n'+$('error-code').value,
-  'Σταθερές ετικέτες: '+($('labels-visible').checked?'Ναι':'Όχι'),
-  'Διατήρηση τιμών μετά από λάθος: '+($('preserve-values').checked?'Ναι':'Όχι'),
-  'Σύνοψη πριν από επιβεβαίωση: '+($('review-enabled').checked?'Ναι':'Όχι')
-]; }
+$('download').addEventListener('click',()=> {
+  const url=URL.createObjectURL(new Blob([$('report').value],{type:'text/plain;charset=utf-8'}));
+  const link=document.createElement('a');link.href=url;link.download='2026-12-07-omada-'+lesson.group+'.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+showScene(state.active);updateReview();
 
-for (const field of editable) {
-  field.addEventListener('input', () => { render(); saveWork(); });
-  field.addEventListener('change', () => { render(); saveWork(); });
-}
-$('peer-mode').addEventListener('click', () => {
-  const active = document.body.classList.toggle('peer-mode');
-  $('peer-mode').textContent = active ? 'Επιστροφή στην επεξεργασία' : 'Δοκιμή από άλλη ομάδα';
-  $('peer-mode').setAttribute('aria-pressed', String(active));
-});
-$('make-report').addEventListener('click', () => {
-  const notes = ['before-note','peer-note','after-note'];
-  const empty = notes.find(id => !$(id).value.trim());
-  if (empty) { $(empty).focus(); $(empty).setCustomValidity('Γράψτε τη σημείωση της ομάδας σας.'); $(empty).reportValidity(); return; }
-  const sections = ['Ομάδα 4 · Μια φόρμα που βοηθά στη διόρθωση','Μάθημα 7 Δεκεμβρίου 2026',...artifactReport(),...notes.map(id => $(id).labels[0].childNodes[0].textContent.trim() + '\n' + $(id).value.trim())];
-  $('report').value = sections.join('\n\n');
-  $('report-output').hidden = false;
-  $('report-status').textContent = '';
-  $('report').focus();
-});
-for (const id of ['before-note','peer-note','after-note']) $(id).addEventListener('input', () => $(id).setCustomValidity(''));
-$('copy-report').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText($('report').value); $('report-status').textContent = 'Το αποτέλεσμα αντιγράφηκε.'; }
-  catch { $('report').select(); $('report-status').textContent = 'Το κείμενο επιλέχθηκε. Χρησιμοποιήστε την αντιγραφή της συσκευής σας.'; }
-});
-$('download-report').addEventListener('click', () => {
-  const url = URL.createObjectURL(new Blob([$ ('report').value], {type:'text/plain;charset=utf-8'}));
-  const link = document.createElement('a'); link.href = url; link.download = '2026-12-07-04-forma.txt'; link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-});
-render();
-</script>
-</body></html>
+</script></body></html>
